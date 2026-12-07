@@ -160,8 +160,15 @@ def convert_to_shadow(src_obj, offset_level):
     bm.normal_update()
     bm.to_mesh(new_mesh)
     bm.free()
-    new_mesh.shade_smooth()
-    new_mesh.calc_normals_split()
+    if hasattr(new_mesh, "shade_smooth"):
+        new_mesh.shade_smooth()
+    else:
+        new_mesh.polygons.foreach_set("use_smooth", [True] * len(new_mesh.polygons))
+
+    if hasattr(new_mesh, "calc_normals_split"):
+        new_mesh.calc_normals_split()
+    else:
+        new_mesh.update()
     print(f"  Merge by Distance 완료 (거리: {MERGE_DISTANCE})")
 
     # 4. COLOR 어트리뷰트 변환
