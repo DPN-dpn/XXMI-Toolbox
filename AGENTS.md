@@ -50,3 +50,8 @@
 1. **Property Group**: `PointerProperty` 등 선언 시 `type` 인자를 생략하면 등록 시 에러가 발생할 수 있으므로 반드시 타입을 명시합니다.
 2. **뷰포트 숨김 (Visibility) 처리**: `bpy.ops`를 사용하는 오퍼레이터(예: `bpy.ops.mesh.separate`)는 대상 메쉬나 부모 컬렉션이 뷰포트에서 숨겨져(`hide_viewport = True`) 있거나 선택 불가능(`hide_select = True`) 상태면 런타임 에러를 발생시킵니다. 작업 전 상태를 강제로 해제하거나, 가시성이 확보된 씬(Scene) 최상단에 임시로 컬렉션을 만들어 링크하는 방식 등으로 우회해야 합니다.
 3. **커스텀 속성 유지**: XXMI Tools는 메쉬(`.data`)와 오브젝트(`.obj`) 단위에 부여된 커스텀 속성들을 참조하여 결과물을 처리합니다. 메타데이터 조작/복사 기능 구현 시 `_RNA_UI`를 제외한 커스텀 속성이 누락되지 않도록 유의합니다.
+
+## 릴리즈 및 패키징 규칙
+릴리즈용 `XXMI-Toolbox.zip` 생성 시 반드시 `scripts/package_release.py`를 사용하여 패키징합니다.
+- **포함 대상**: `XXMI-Toolbox/__init__.py` 및 `XXMI-Toolbox/source/` 하위 애드온 실행 파일만 포함합니다.
+- **제외 대상**: 파이썬 캐시(`__pycache__/`, `*.pyc`, `*.pyo`), 마크다운(`*.md`), 문서/개발용 파일(`README.md`, `AGENTS.md`, `LICENSE`, `standalones/`, `samples/`, `scripts/`, `.git*` 등)은 패키지에 포함하지 않습니다.
